@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bajanai Songs - பஜனை பாடல்கள்</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #ffffff;
+            color: #000;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: #e8f5e9;
+            padding: 30px 20px;
+            border-right: 1px solid #c8e6c9;
+        }
+
+        .sidebar h2 {
+            font-size: 18px;
+            color: #000;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .deity-item {
+            padding: 10px 12px;
+            margin-bottom: 6px;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #000;
+            transition: background 0.2s;
+        }
+
+        .deity-item:hover {
+            background: #c8e6c9;
+        }
+
+        .deity-item.active {
+            background: #81c784;
+            color: white;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            background: white;
+            overflow-y: auto;
+        }
+
+        .welcome-message {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+        .welcome-message h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .welcome-message p {
+            font-size: 18px;
+        }
+
+        .songs-list-view {
+            display: none;
+        }
+
+        .songs-list-view.active {
+            display: block;
+        }
+
+        .songs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .song-item {
+            padding: 18px 20px;
+            background: #f5f5f5;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 17px;
+            color: #000;
+            border-left: 3px solid #81c784;
+            transition: all 0.2s;
+        }
+
+        .song-item:hover {
+            background: #e8f5e9;
+            border-left-color: #4caf50;
+        }
+
+        .song-detail {
+            display: none;
+        }
+
+        .song-detail.active {
+            display: block;
+        }
+
+        .song-detail.active::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        .back-button {
+            padding: 6px 12px;
+            background: #81c784;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.2s;
+            float: right;
+            margin-bottom: 20px;
+        }
+
+        .back-button:hover {
+            background: #66bb6a;
+        }
+
+        .song-title {
+            font-size: 28px;
+            color: #000;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #c8e6c9;
+            font-weight: 600;
+        }
+
+        .song-lyrics {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #333;
+            white-space: pre-line;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 20px;
+                border-right: none;
+                border-bottom: 1px solid #c8e6c9;
+            }
+
+            .main-content {
+                padding: 25px 20px;
+            }
+
+            .welcome-message {
+                padding: 40px 20px;
+            }
+
+            .welcome-message h2 {
+                font-size: 26px;
+            }
+
+            .song-title {
+                font-size: 22px;
+            }
+
+            .song-lyrics {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>பாடல்கள்</h2>
+        <div id="deities-list"></div>
+    </div>
+
+    <div class="main-content">
+        <div id="welcome" class="welcome-message">
+            <h2>பஜனை பாடல்கள்</h2>
+            <p>Select a deity from the left to view songs</p>
+        </div>
+
+        <div id="songs-list-view" class="songs-list-view">
+            <div id="songs-list" class="songs-list"></div>
+        </div>
+
+        <div id="song-detail-view" class="song-detail">
+            <button class="back-button" onclick="goBackToSongs()">பின்</button>
+            <div id="song-detail-content"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentDeity = null;
+
+        async function loadSongs() {
+            try {
+                const response = await fetch('songs.json');
+                const data = await response.json();
+                renderDeities(data);
+            } catch (error) {
+                document.getElementById('deities-list').innerHTML = 
+                    '<div style="color: #000; padding: 15px;">Error loading songs. Please make sure songs.json is in the same directory.</div>';
+                console.error('Error loading songs:', error);
+            }
+        }
+
+        function renderDeities(data) {
+            const container = document.getElementById('deities-list');
+            
+            Object.keys(data.deities).forEach(deityKey => {
+                const deity = data.deities[deityKey];
+                const item = document.createElement('div');
+                item.className = 'deity-item';
+                
+                // Extract only Tamil text (text in parentheses)
+                const tamilMatch = deity.name.match(/\(([^)]+)\)/);
+                const tamilName = tamilMatch ? tamilMatch[1] : deity.name;
+                
+                item.textContent = `${tamilName} (${deity.songs.length})`;
+                item.onclick = (e) => selectDeity(deityKey, deity, e.currentTarget);
+                container.appendChild(item);
+            });
+        }
+
+        function selectDeity(deityKey, deity, element) {
+            currentDeity = deityKey;
+            
+            document.querySelectorAll('.deity-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            element.classList.add('active');
+
+            document.getElementById('welcome').style.display = 'none';
+            document.getElementById('song-detail-view').classList.remove('active');
+            document.getElementById('songs-list-view').classList.add('active');
+
+            const songsList = document.getElementById('songs-list');
+            songsList.innerHTML = '';
+
+            deity.songs.forEach((song) => {
+                const songItem = document.createElement('div');
+                songItem.className = 'song-item';
+                songItem.textContent = song.title;
+                songItem.onclick = () => showSongDetail(song);
+                songsList.appendChild(songItem);
+            });
+        }
+
+        function showSongDetail(song) {
+            document.getElementById('songs-list-view').classList.remove('active');
+            document.getElementById('song-detail-view').classList.add('active');
+
+            const content = document.getElementById('song-detail-content');
+            content.innerHTML = `
+                <div class="song-title">${song.title}</div>
+                <div class="song-lyrics">${song.lyrics}</div>
+            `;
+        }
+
+        function goBackToSongs() {
+            document.getElementById('song-detail-view').classList.remove('active');
+            document.getElementById('songs-list-view').classList.add('active');
+        }
+
+        loadSongs();
+    </script>
+</body>
+</html>
