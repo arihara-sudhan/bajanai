@@ -153,6 +153,12 @@
             white-space: pre-line;
         }
 
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
         @media (max-width: 768px) {
             body {
                 flex-direction: column;
@@ -266,15 +272,42 @@
             });
         }
 
-        function showSongDetail(song) {
+        async function showSongDetail(song) {
             document.getElementById('songs-list-view').classList.remove('active');
             document.getElementById('song-detail-view').classList.add('active');
 
             const content = document.getElementById('song-detail-content');
             content.innerHTML = `
                 <div class="song-title">${song.title}</div>
-                <div class="song-lyrics">${song.lyrics}</div>
+                <div class="loading">Loading...</div>
             `;
+
+            try {
+                const response = await fetch(song.path);
+                const markdown = await response.text();
+                const lyrics = parseMarkdown(markdown);
+                
+                content.innerHTML = `
+                    <div class="song-title">${song.title}</div>
+                    <div class="song-lyrics">${lyrics}</div>
+                `;
+            } catch (error) {
+                content.innerHTML = `
+                    <div class="song-title">${song.title}</div>
+                    <div class="song-lyrics">Error loading song lyrics.</div>
+                `;
+                console.error('Error loading song:', error);
+            }
+        }
+
+        function parseMarkdown(markdown) {
+            // Remove the title line (first line starting with #)
+            let lines = markdown.split('\n');
+            if (lines[0].startsWith('#')) {
+                lines = lines.slice(1);
+            }
+            // Join remaining lines and trim
+            return lines.join('\n').trim();
         }
 
         function goBackToSongs() {
