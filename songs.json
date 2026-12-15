@@ -1,7 +1,7 @@
 {
   "deities": {
     "shiva": {
-      "name": "Shiva (சிவன்)",
+      "name": "சிவன்",
       "songs": [
         {
           "title": "அரஹர சிவனே ஆடுகவே",
@@ -14,7 +14,7 @@
       ]
     },
     "krishna": {
-      "name": "Narayanan (நாராயணன்)",
+      "name": "நாராயணன்",
       "songs": [
         {
           "title": "புல்லாங்குழல் கொடுத்த",
@@ -26,8 +26,61 @@
         }
       ]
     },
+    "ayyappa": {
+      "name": "ஐயப்பன்",
+      "songs": [
+        {
+          "title": "ஆன புலி ஆடி வரும் காட்டுல",
+          "path": "songs/aanapuli-aadivarum.md"
+        },
+        {
+          "title": "அன்னதான பிரபுவே சரணம் ஐயப்பா",
+          "path": "songs/annadhana-prabuve.md"
+        },
+        {
+          "title": "ஐயப்பா உன்ன எண்ணி ராப்பகலா கண் விழிச்சேன்",
+          "path": "songs/ayyappa-unna-enni.md"
+        },
+        {
+          "title": "பகவான் சரணம் பகவதி சரணம்",
+          "path": "songs/bagawan-saranam.md"
+        },
+        {
+          "title": "நிலாவின் ஒளி வீசும் உன் ஆடை நீலவானமய்யா",
+          "path": "songs/nilavil-oli-veesum.md"
+        },
+        {
+          "title": "பல்லாக்கு குதிரையில பவனி வரும் மணிகண்டா!",
+          "path": "songs/pallakku-kuthiraiyile.md"
+        },
+        {
+          "title": "சந்தனப்பூ வாசம் வீசுதையா",
+          "path": "songs/santhanappoo-vaasam.md"
+        },
+        {
+          "title": "எங்கே மணக்குது சந்தனம்",
+          "path": "songs/enge-manakkuthu.md"
+        },
+        {
+          "title": "மாளிகைபுரத்து நாயகியே",
+          "path": "songs/maaligaipuraththu-nayagiye.md"
+        },
+        {
+          "title": "பூப்பறிக்கிற ஐயப்பா!",
+          "path": "songs/poopparikkira-ayyappa.md"
+        },
+        {
+          "title": "வட்ட நல்ல பொட்டு வைத்து வடிவழகா இருப்பவனே!",
+          "path": "songs/vattanalla-pottu.md"
+        },
+        {
+          "title": "வில்லாளி வீரனே",
+          "path": "songs/villaali-veerane.md"
+        }
+      ]
+    },
     "murugan": {
-      "name": "Murugan (முருகன்)",
+      "name": "முருகன்",
       "songs": [
         {
           "title": "முருகா முருகா வேல்முருகா",
@@ -76,6 +129,44 @@
         {
           "title": "திருச்செந்தூரு தங்கமையா",
           "path": "songs/thiruchenduru-thangamaiya.md"
+        },
+        {
+          "title": "திருப்பரங்குன்றத்தில்",
+          "path": "songs/thirupparankundrathil.md"
+        },
+        {
+          "title": "முத்துக்குமரா, முத்துக்குமரா",
+          "path": "songs/muthukumara-muthukumara.md"
+        }
+      ]
+    },
+    "mariamman": {
+      "name": "மாரியம்மன்",
+      "songs": [
+        {
+          "title": "காட்டூரு மாரியம்மா",
+          "path": "songs/kaattooru-maariyamma.md"
+        },
+        {
+          "title": "அம்மா முத்துமாரி எங்கள் அழகுமுத்துமாரி",
+          "path": "songs/amma-muthumaari.md"
+        },
+        {
+          "title": "சமயபுரத்தாளே மாரியம்மா — அம்மா",
+          "path": "songs/samayapuraththaale.md"
+        }
+      ]
+    },
+    "pillaiyar": {
+      "name": "பிள்ளையார்",
+      "songs": [
+        {
+          "title": "சுழி போட்டு செயல் எதுவும் தொடங்கு",
+          "path": "songs/suzhi-pottu-seyal-ethuvum.md"
+        },
+        {
+          "title": "பிள்ளையார் பிள்ளையார், பெருமை வாய்ந்த பிள்ளையார்!",
+          "path": "songs/pillaiyaar-pillaiyaar.md"
         }
       ]
     }
