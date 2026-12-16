@@ -10,11 +10,15 @@
         {
           "title": "ஆடிடும் பெருமான்",
           "path": "songs/aadidum-perumaan.md"
+        },
+        {
+          "title": "தில்லை அம்பல நடராஜா",
+          "path": "songs/thillai-ambala-nataraja.md"
         }
       ]
     },
     "krishna": {
-      "name": "நாராயணன்",
+      "name": "கிருஷ்ணன்",
       "songs": [
         {
           "title": "புல்லாங்குழல் கொடுத்த",
@@ -76,6 +80,58 @@
         {
           "title": "வில்லாளி வீரனே",
           "path": "songs/villaali-veerane.md"
+        },
+        {
+          "title": "அச்சன் கோவில் அரசே என் அச்சம் தீர்க்கவா",
+          "path": "songs/achankoyil-arase.md"
+        },
+        {
+          "title": "அவருமில்ல இவருமில்ல ஐயப்பா",
+          "path": "songs/avarumille-ivarumille.md"
+        },
+        {
+          "title": "அய்யனாரப்பன் சங்கிலி கருப்பன் அய்யப்பன் வாராரு",
+          "path": "songs/ayyanarappan.md"
+        },
+        {
+          "title": "அழகு அழகு அழகு ஐயப்பன் அழகு",
+          "path": "songs/azhagu-azhagu-azhagu-ayyappan-azhagu.md"
+        },
+        {
+          "title": "பவனி வருகிறார் ஐயன்",
+          "path": "songs/bavani-varugiraar-ayyan.md"
+        },
+        {
+          "title": "காடுமலை கடந்து வந்தோம் ஐயப்பா",
+          "path": "songs/kaadumalai-kadanthu.md"
+        },
+        {
+          "title": "கன்னிமூல கணபதியை வேண்டிக்கிட்டு நாங்க",
+          "path": "songs/kannimoola-ganapathiya-vendikkittu.md"
+        },
+        {
+          "title": "மணிகண்டா ஓ மணிகண்டா",
+          "path": "songs/maniganda-oh-maniganda.md"
+        },
+        {
+          "title": "பொன்னூஞ்சல் ஆடுகிறார் ஐயப்பன்",
+          "path": "songs/ponnoonjal-aadugiraar.md"
+        },
+        {
+          "title": "சாஸ்தா வரவைக் கேளாய்",
+          "path": "songs/sastha-varavai-kelaay.md"
+        },
+        {
+          "title": "செந்தூரப் பொட்டு வச்ச ஐயப்பா",
+          "path": "songs/senthoora-pottuvacha.md"
+        },
+        {
+          "title": "வில்லாளி வீரன் ஐயா",
+          "path": "songs/villaali-veeranayya.md"
+        },
+        {
+          "title": "பச்சைப்பிள்ளை பவளப்பிள்ளை சாமி",
+          "path": "songs/pachapulla-pavalapulla.md"
         }
       ]
     },
@@ -141,7 +197,7 @@
       ]
     },
     "mariamman": {
-      "name": "மாரியம்மன்",
+      "name": "அம்மன்",
       "songs": [
         {
           "title": "காட்டூரு மாரியம்மா",
@@ -154,6 +210,34 @@
         {
           "title": "சமயபுரத்தாளே மாரியம்மா — அம்மா",
           "path": "songs/samayapuraththaale.md"
+        },
+        {
+          "title": "ரெண்டு பக்கம் வைகை நதி",
+          "path": "songs/rendu-pakkam.md"
+        },
+        {
+          "title": "மேல்மலையனூரு அங்காளியே",
+          "path": "songs/malaiyanooru-angaaliye.md"
+        },
+        {
+          "title": "சிலிர்க்க சிலிர்க்க வாராளே",
+          "path": "songs/silirkka-silirkka.md"
+        },
+        {
+          "title": "ஓம் சக்தி ஓம் சக்தி",
+          "path": "songs/maruvathoor-om-sakthi.md"
+        },
+        {
+          "title": "அம்மா வாராளே நம்ம ஆத்தா வாராளே",
+          "path": "songs/ammaa-vaaraale.md"
+        },
+        {
+          "title": "முன்கை நீட்டி வளையலிட்டு தாயே",
+          "path": "songs/munkai-neetti-valaiyalittu.md"
+        },
+        {
+          "title": "சந்தன மல்லிகையில்",
+          "path": "songs/santhana-malligaiyil.md"
         }
       ]
     },
@@ -167,6 +251,66 @@
         {
           "title": "பிள்ளையார் பிள்ளையார், பெருமை வாய்ந்த பிள்ளையார்!",
           "path": "songs/pillaiyaar-pillaiyaar.md"
+        },
+        {
+          "title": "கணபதி ராஜா வந்தாராம்",
+          "path": "songs/ganapathi-raja-vanthaaraam.md"
+        },
+        {
+          "title": "கணபதியே சாமி கணபதியே",
+          "path": "songs/ganapathiye-swamy-ganapathiye.md"
+        },
+        {
+          "title": "வெள்ளிக் கொம்பன் விநாயகனே",
+          "path": "songs/vellikkomban-vinayagane.md"
+        }
+      ]
+    },
+    "karuppaswamy": {
+      "name": "கருப்பசாமி",
+      "songs": [
+        {
+          "title": "எங்க கருப்ப சாமி",
+          "path": "songs/enga-karuppaswamy.md"
+        }
+      ]
+    },
+    "ayya-vaigundar": {
+      "name": "அய்யா வைகுண்டர்",
+      "songs": [
+        {
+          "title": "கலியுகத்தைக் காக்க வந்த நாதா",
+          "path": "songs/kaliyugathai-kaakka-vantha.md"
+        },
+        {
+          "title": "பத்தவதாரம் எடுத்தவராம்",
+          "path": "songs/pathavathaaram-eduthavaraam.md"
+        },
+        {
+          "title": "தெச்சணத்துப் பதி வாருங்கம்மா",
+          "path": "songs/thechanathu-pathi-vaarungamma.md"
+        }
+      ]
+    },
+    "ayyanar": {
+      "name": "அய்யனார்",
+      "songs": [
+        {
+          "title": "வினைகளோ வாட்டுதுனா",
+          "path": "songs/vinaigalo-vaattuthunaa.md"
+        }
+      ]
+    },
+    "sudalai-madan": {
+      "name": "சுடலை மாடன்",
+      "songs": [
+        {
+          "title": "இருபத்தொரு தேவதையும்",
+          "path": "songs/irubathoru-thevathaigal.md"
+        },
+        {
+          "title": "மயானக் களம்",
+          "path": "songs/maiyaana-kalam.md"
         }
       ]
     }
